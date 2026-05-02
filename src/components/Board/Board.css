@@ -1,0 +1,137 @@
+/* ─── Board scroll wrapper ────────────────────────────────────────── */
+.board-scroll {
+  flex: 1;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0 24px 24px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-default) transparent;
+}
+
+/* ─── Board ───────────────────────────────────────────────────────── */
+.board {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  min-width: max-content;
+  padding-top: 4px;
+}
+
+/* ─── Add column ─────────────────────────────────────────────────── */
+.add-column-container {
+  width: var(--column-width);
+  min-width: var(--column-min-width);
+  flex-shrink: 0;
+}
+
+.add-column-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 14px;
+  border-radius: var(--radius-lg);
+  border: 2px dashed var(--border-default);
+  color: var(--text-muted);
+  font-size: 14px;
+  font-weight: 600;
+  transition:
+    background var(--transition-fast),
+    border-color var(--transition-fast),
+    color var(--transition-fast);
+}
+
+.add-column-btn:hover {
+  background: rgba(56, 139, 253, 0.06);
+  border-color: var(--accent-blue);
+  color: var(--accent-blue);
+}
+
+/* ─── Add column form ────────────────────────────────────────────── */
+.add-column-form {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-lg);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  animation: scaleIn 0.15s ease;
+}
+
+.add-column-input {
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-sm);
+  color: var(--text-primary);
+  font-size: 14px;
+  font-weight: 600;
+  padding: 9px 12px;
+  width: 100%;
+  transition: border-color var(--transition-fast);
+}
+
+.add-column-input:focus {
+  outline: none;
+  border-color: var(--accent-blue);
+}
+
+.add-column-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.color-picker-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.color-picker {
+  width: 32px;
+  height: 28px;
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  padding: 2px;
+  background: var(--bg-tertiary);
+}
+
+.add-column-actions {
+  display: flex;
+  gap: 6px;
+  margin-left: auto;
+}
+
+.col-form-btn {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 6px 14px;
+  border-radius: var(--radius-sm);
+  transition: background var(--transition-fast);
+}
+
+.col-form-btn--cancel {
+  color: var(--text-secondary);
+  border: 1px solid var(--border-default);
+}
+
+.col-form-btn--cancel:hover {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+.col-form-btn--confirm {
+  background: var(--accent-blue);
+  color: white;
+  border: 1px solid transparent;
+}
+
+.col-form-btn--confirm:hover {
+  background: var(--accent-blue-hover);
+}

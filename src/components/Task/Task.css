@@ -1,0 +1,174 @@
+/* ─── Task Card ───────────────────────────────────────────────────── */
+.task-card {
+  position: relative;
+  background: var(--bg-card);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md);
+  padding: 14px 14px 12px 18px;
+  cursor: grab;
+  overflow: hidden;
+  transition:
+    transform var(--transition-fast),
+    box-shadow var(--transition-fast),
+    border-color var(--transition-fast);
+  animation: fadeIn 0.2s ease forwards;
+}
+
+.task-card:hover {
+  border-color: var(--border-drag);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-1px);
+}
+
+.task-card--dragging {
+  cursor: grabbing;
+  box-shadow: var(--shadow-drag);
+  transform: rotate(2deg) scale(1.03);
+  border-color: var(--accent-blue);
+  z-index: 9999;
+  opacity: 0.96;
+}
+
+/* ─── Priority stripe (left border accent) ────────────────────────── */
+.task-priority-stripe {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  border-radius: var(--radius-md) 0 0 var(--radius-md);
+  transition: width var(--transition-fast);
+}
+
+.task-card:hover .task-priority-stripe {
+  width: 5px;
+}
+
+/* ─── Header row ─────────────────────────────────────────────────── */
+.task-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  min-height: 20px;
+}
+
+.task-priority-badge {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+/* ─── Action buttons ─────────────────────────────────────────────── */
+.task-actions {
+  display: flex;
+  gap: 4px;
+  opacity: 0;
+  transform: translateX(4px);
+  transition:
+    opacity var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+.task-actions--visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.task-action-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: var(--radius-sm);
+  color: var(--text-secondary);
+  background: var(--bg-hover);
+  border: 1px solid var(--border-default);
+  transition:
+    background var(--transition-fast),
+    color var(--transition-fast),
+    border-color var(--transition-fast);
+}
+
+.task-action-btn--edit:hover {
+  background: rgba(56, 139, 253, 0.15);
+  color: var(--accent-blue);
+  border-color: var(--accent-blue);
+}
+
+.task-action-btn--delete:hover,
+.task-action-btn--confirm {
+  background: rgba(248, 81, 73, 0.15);
+  color: var(--accent-red);
+  border-color: var(--accent-red);
+}
+
+/* ─── Title ───────────────────────────────────────────────────────── */
+.task-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+  line-height: 1.4;
+  margin-bottom: 6px;
+  word-break: break-word;
+}
+
+/* ─── Description ────────────────────────────────────────────────── */
+.task-description {
+  font-size: 12px;
+  color: var(--text-secondary);
+  line-height: 1.5;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  margin-bottom: 10px;
+  word-break: break-word;
+}
+
+/* ─── Labels ──────────────────────────────────────────────────────── */
+.task-labels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-bottom: 10px;
+}
+
+.task-label {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 2px 8px;
+  border-radius: 99px;
+  color: var(--label-color);
+  background: color-mix(in srgb, var(--label-color) 15%, transparent);
+  border: 1px solid color-mix(in srgb, var(--label-color) 30%, transparent);
+}
+
+/* ─── Footer ──────────────────────────────────────────────────────── */
+.task-footer {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+.task-footer--overdue {
+  color: var(--accent-red);
+}
+
+.overdue-badge {
+  font-size: 10px;
+  font-weight: 600;
+  background: rgba(248, 81, 73, 0.15);
+  color: var(--accent-red);
+  border: 1px solid rgba(248, 81, 73, 0.3);
+  padding: 1px 6px;
+  border-radius: 99px;
+  margin-left: 2px;
+}
